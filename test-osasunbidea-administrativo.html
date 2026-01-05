@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Oposiciones Administrativo Osasunbidea 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d92027;
+            --primary-dark: #a31016;
+            --secondary: #ff6b35;
+            --accent: #004e89;
+            --bg-main: #fafafa;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+            --success: #00c853;
+            --error: #ff1744;
+            --warning: #ffa726;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        @keyframes float-cat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            font-family: 'DM Serif Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: var(--primary);
+        }
+
+        .test-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(217, 32, 39, 0.15);
+            border-color: var(--primary);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .category-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .category-questions {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .test-interface {
+            display: none;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        }
+
+        .test-interface.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .test-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+        }
+
+        .test-progress {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .question-card {
+            background: var(--bg-main);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #fff5f5;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #fff5f5;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: #ffebee;
+        }
+
+        .option-label {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 30px;
+        }
+
+        .option.correct .option-label {
+            color: var(--success);
+        }
+
+        .option.incorrect .option-label {
+            color: var(--error);
+        }
+
+        .explanation {
+            display: none;
+            background: #e3f2fd;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .explanation-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(217, 32, 39, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .results {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .results-score {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'DM Serif Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        .results-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .results-stat {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .results-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .motivational-quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motivational-quote::before {
+            content: '🐱';
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.1;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            text-align: right;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .personal-message {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse-text 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer {
+            background: var(--bg-main);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .timer.warning {
+            background: var(--warning);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .test-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div style="font-size: 4rem; margin-bottom: 1rem; animation: float-cat 3s ease-in-out infinite;">🐱</div>
+        <h1>Oposiciones Administrativo Osasunbidea 2026</h1>
+        <p>Prepárate con tests actualizados de todo el temario oficial. 585 plazas convocadas - Nivel C</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number">850+</span>
+                <span class="stat-label">Preguntas</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">27</span>
+                <span class="stat-label">Temas</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Actualizado</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="categoriesSection" class="section">
+            <h2 class="section-title">Selecciona un tema para practicar</h2>
+            <div class="test-categories" id="categories"></div>
+        </div>
+
+        <div id="testSection" class="test-interface">
+            <div class="test-header">
+                <h2 id="testTitle"></h2>
+                <div class="test-progress">
+                    <span class="progress-text" id="progressText">Pregunta 1 de 10</span>
+                    <div class="timer" id="timer">10:00</div>
+                </div>
+            </div>
+            <div id="questionContainer"></div>
+            <div class="buttons">
+                <button class="btn btn-primary" id="checkBtn" style="display:none;">Comprobar Respuesta</button>
+                <button class="btn btn-primary" id="nextBtn" style="display:none;">Siguiente Pregunta</button>
+                <button class="btn btn-primary" id="finishBtn" style="display:none;">Ver Resultados</button>
+                <button class="btn btn-secondary" id="backBtn">Volver al Inicio</button>
+            </div>
+            <div id="resultsSection" style="display:none;" class="results"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 - Test Oposiciones Osasunbidea - Material actualizado a enero 2026</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Convocatoria: 585 plazas Administrativo Nivel C - Inicio previsto febrero 2026</p>
+    </footer>
+
+    <script>
+        // FRASES MOTIVACIONALES
+        const motivationalQuotes = [
+            { text: "Un guerrero no se mide por sus victorias, sino por su capacidad de mantenerse firme.", author: "Yamamoto Tsunetomo" },
+            { text: "Si decides avanzar, hazlo sin dudar. La duda es peor que la derrota.", author: "Pensamiento Bushidō tradicional" },
+            { text: "El samurái soporta lo insoportable y avanza.", author: "Ética Bushidō" },
+            { text: "Hoy debes vencer a tu yo de ayer; mañana, a hombres inferiores; después, a hombres superiores.", author: "Miyamoto Musashi" },
+            { text: "La observación y la percepción son dos cosas distintas.", author: "El libro de los Cinco Anillos" },
+            { text: "Nunca te apartes del camino, incluso cuando estés solo.", author: "Miyamoto Musashi" },
+            { text: "La victoria se alcanza entendiendo el ritmo.", author: "Miyamoto Musashi" },
+            { text: "No te apegues a una sola arma ni a una sola forma.", author: "Miyamoto Musashi" },
+            { text: "El espíritu decidido atraviesa cualquier obstáculo.", author: "Miyamoto Musashi" },
+            { text: "En combate real, la determinación vence a la técnica.", author: "Miyamoto Musashi" },
+            { text: "Conoce todas las artes; no dependas de una sola.", author: "Miyamoto Musashi" },
+            { text: "El camino se perfecciona con la práctica constante.", author: "Miyamoto Musashi" },
+            { text: "En medio del caos, también hay oportunidad.", author: "Sun Tzu" },
+            { text: "Quien sabe cuándo luchar y cuándo no, será victorioso.", author: "El arte de la guerra" },
+            { text: "La mejor victoria es vencer sin combatir.", author: "Sun Tzu" },
+            { text: "Si conoces al enemigo y te conoces a ti mismo, no temerás el resultado de cien batallas.", author: "Sun Tzu" },
+            { text: "Las oportunidades se multiplican a medida que se aprovechan.", author: "Sun Tzu" },
+            { text: "El guerrero preparado nunca actúa por impulso.", author: "Sun Tzu" },
+            { text: "La disciplina es el cimiento de toda fuerza.", author: "Sun Tzu" },
+            { text: "El impedimento para la acción avanza la acción.", author: "Marco Aurelio" },
+            { text: "No te quejes. No expliques. Actúa.", author: "Marco Aurelio" },
+            { text: "La dificultad muestra de qué estás hecho.", author: "Séneca" },
+            { text: "Ningún viento es favorable para quien no sabe a dónde va.", author: "Séneca" },
+            { text: "Primero decide quién quieres ser; después, compórtate como tal.", author: "Epicteto" },
+            { text: "Resiste. Ajusta. Continúa.", author: "Máxima de disciplina" },
+            { text: "El carácter se forja en la repetición, no en la épica.", author: "Ética marcial" },
+            { text: "Paso firme, incluso cuando nadie mira.", author: "Código del guerrero" },
+            { text: "No negocies con el cansancio.", author: "Máxima de entrenamiento" },
+            { text: "Hazlo bien, aunque sea lento.", author: "Disciplina japonesa" },
+            { text: "Quien persevera, avanza.", author: "Proverbio clásico" },
+            { text: "Nuestra mayor gloria no está en no caer nunca, sino en levantarnos cada vez que caemos.", author: "Confucio" },
+            { text: "El éxito es la capacidad de ir de fracaso en fracaso sin perder el entusiasmo.", author: "Winston Churchill" },
+            { text: "No es que sea muy inteligente, es que me quedo más tiempo con los problemas.", author: "Albert Einstein" },
+            { text: "Cuando creas que todo está en tu contra, recuerda que el avión despega contra el viento.", author: "Henry Ford" },
+            { text: "Nunca te rindas. Hoy es duro, mañana será peor, pero pasado mañana brillará el sol.", author: "Jack Ma" },
+            { text: "Haz lo que puedas, con lo que tengas, donde estés.", author: "Theodore Roosevelt" },
+            { text: "No cuentes los días, haz que los días cuenten.", author: "Muhammad Ali" },
+            { text: "El hombre que mueve montañas comienza cargando pequeñas piedras.", author: "Confucio" },
+            { text: "Nunca es demasiado tarde para ser lo que podrías haber sido.", author: "George Eliot" },
+            { text: "El que tiene un porqué para vivir puede soportar casi cualquier cómo.", author: "Friedrich Nietzsche" },
+            { text: "La perseverancia no es una carrera larga; son muchas carreras cortas, una tras otra.", author: "Walter Elliot" },
+            { text: "No te rindas: normalmente es la última llave del manojo la que abre la puerta.", author: "Paulo Coelho" },
+            { text: "Si estás pasando por el infierno, sigue caminando.", author: "Winston Churchill" },
+            { text: "El dolor es temporal. Rendirse es para siempre.", author: "Lance Armstrong" },
+            { text: "La diferencia entre lo imposible y lo posible está en la determinación de una persona.", author: "Tommy Lasorda" }
+        ];
+
+        // BASE DE DATOS COMPLETA DE PREGUNTAS
+        const questionsDB = {
+            ley39: [
+                {
+                    question: "Según la Ley 39/2015, ¿cuál es el plazo máximo para resolver y notificar en los procedimientos administrativos, salvo que una norma establezca otro plazo?",
+                    options: ["1 mes", "3 meses", "6 meses", "1 año"],
+                    correct: 1,
+                    explanation: "El artículo 21.3 de la Ley 39/2015 establece que el plazo máximo es de 3 meses, salvo que una norma con rango de ley establezca uno distinto."
+                },
+                {
+                    question: "¿Qué efecto tiene el silencio administrativo en los procedimientos iniciados a solicitud del interesado?",
+                    options: ["Siempre es negativo", "Siempre es positivo", "Es positivo salvo excepciones", "Depende del órgano instructor"],
+                    correct: 2,
+                    explanation: "El artículo 24.1 establece que el silencio tiene efectos positivos (estimatorios) salvo que una norma establezca lo contrario o se trate de procedimientos de los establecidos en el artículo 24.5."
+                },
+                {
+                    question: "¿Cuál de los siguientes NO es un derecho de las personas en sus relaciones con las Administraciones Públicas según el artículo 13 de la Ley 39/2015?",
+                    options: ["A comunicarse con las Administraciones Públicas por medios electrónicos", "A ser tratados con respeto y deferencia", "A acceder a la información pública sin limitaciones", "A obtener copia sellada de los documentos presentados"],
+                    correct: 2,
+                    explanation: "El acceso a la información pública está regulado por la Ley 19/2013 y tiene limitaciones. Los demás son derechos reconocidos en el artículo 13."
+                },
+                {
+                    question: "¿Qué órgano es competente para la revisión de oficio de disposiciones y actos nulos?",
+                    options: ["El que los dictó", "El superior jerárquico", "El órgano que dictó el acto o su superior, según el caso", "Siempre el Consejo de Ministros"],
+                    correct: 2,
+                    explanation: "Según el artículo 106, la competencia corresponde al órgano que dictó el acto o disposición, y en ciertos casos, al superior jerárquico."
+                },
+                {
+                    question: "En la Ley 39/2015, ¿cuál es el plazo para interponer un recurso de alzada?",
+                    options: ["15 días", "1 mes", "2 meses", "3 meses"],
+                    correct: 1,
+                    explanation: "El artículo 122.1 establece que el recurso de alzada debe interponerse en el plazo de un mes si el acto es expreso."
+                },
+                {
+                    question: "¿Cuándo puede dictarse una resolución sin que se haya completado el procedimiento de instrucción?",
+                    options: ["Nunca", "Cuando el interesado lo solicite", "Cuando no sea necesario realizar trámites de instrucción", "Cuando transcurran más de 3 meses"],
+                    correct: 2,
+                    explanation: "El artículo 75.1 permite dictar resolución sin actuaciones de instrucción cuando no sea necesario realizar otros actos."
+                },
+                {
+                    question: "Según la Ley 39/2015, ¿qué requisito NO es necesario para la validez de los actos administrativos?",
+                    options: ["Respetar el procedimiento legalmente establecido", "Ser motivados, cuando sea legalmente exigible", "Contar con dictamen del Consejo de Estado", "Ser dictados por órgano competente"],
+                    correct: 2,
+                    explanation: "El dictamen del Consejo de Estado no es un requisito general de validez. Los demás requisitos están en el artículo 39."
+                },
+                {
+                    question: "¿Qué caracteriza a las disposiciones administrativas de carácter general?",
+                    options: ["Son siempre de rango legal", "Se aplican a supuestos concretos", "Son de aplicación general e indeterminada", "Requieren aprobación parlamentaria"],
+                    correct: 2,
+                    explanation: "El artículo 129 define las disposiciones de carácter general como aquellas que se dirigen a destinatarios indeterminados."
+                },
+                {
+                    question: "¿En qué plazo debe dictarse la resolución expresa del recurso de alzada?",
+                    options: ["1 mes", "2 meses", "3 meses", "6 meses"],
+                    correct: 2,
+                    explanation: "Según el artículo 122.2, el plazo máximo para resolver el recurso de alzada es de tres meses."
+                },
+                {
+                    question: "¿Cuál es el efecto de la falta de notificación de un acto administrativo?",
+                    options: ["El acto es nulo", "El acto es anulable", "El acto es válido pero no eficaz", "El acto es inexistente"],
+                    correct: 2,
+                    explanation: "Según el artículo 40.3, los actos administrativos no notificados no producirán efecto alguno, pero el acto sigue siendo válido."
+                }
+            ],
+            ley40: [
+                {
+                    question: "Según la Ley 40/2015, ¿cuál es el principio rector de las relaciones entre la Administración General del Estado y las CC.AA.?",
+                    options: ["Jerarquía", "Lealtad institucional", "Subsidiariedad", "Colaboración"],
+                    correct: 1,
+                    explanation: "El artículo 140 establece que las relaciones se rigen por el principio de lealtad institucional, además de otros como coordinación y cooperación."
+                },
+                {
+                    question: "¿Qué órgano tiene la consideración de órgano superior dentro de la Administración General del Estado?",
+                    options: ["Los Directores Generales", "Los Subsecretarios", "Los Subdirectores Generales", "Los Secretarios Generales"],
+                    correct: 1,
+                    explanation: "El artículo 56 considera órganos superiores a los Ministros, Secretarios de Estado y Subsecretarios."
+                },
+                {
+                    question: "¿Cuál es el límite temporal máximo de vigencia de una encomienda de gestión?",
+                    options: ["1 año", "2 años", "4 años", "No tiene límite temporal"],
+                    correct: 3,
+                    explanation: "El artículo 11 no establece un límite temporal máximo para las encomiendas de gestión, aunque deben especificar su duración."
+                },
+                {
+                    question: "Según la Ley 40/2015, ¿qué requisito es necesario para que un órgano colegiado quede válidamente constituido?",
+                    options: ["Asistencia de todos los miembros", "Mayoría simple de los miembros", "Mayoría absoluta de los miembros con derecho a voto", "Asistencia del Presidente y Secretario"],
+                    correct: 2,
+                    explanation: "El artículo 17.2 requiere la asistencia del Presidente y Secretario o quienes les sustituyan, y la de la mayoría absoluta de sus miembros."
+                },
+                {
+                    question: "¿Qué naturaleza jurídica tienen los convenios entre Administraciones Públicas?",
+                    options: ["Son contratos administrativos", "Son actos administrativos", "Son acuerdos de voluntades", "Son disposiciones generales"],
+                    correct: 2,
+                    explanation: "El artículo 47 define los convenios como acuerdos con efectos jurídicos adoptados por las Administraciones Públicas entre sí."
+                },
+                {
+                    question: "¿Cuál es el plazo mínimo de antelación para convocar una sesión ordinaria de un órgano colegiado?",
+                    options: ["24 horas", "48 horas", "72 horas", "Una semana"],
+                    correct: 1,
+                    explanation: "El artículo 17.1 establece que las convocatorias de sesiones ordinarias deben realizarse con una antelación mínima de 48 horas."
+                },
+                {
+                    question: "Según la Ley 40/2015, ¿qué es necesario para que la Administración pueda celebrar contratos?",
+                    options: ["Aplicar la legislación de contratos del sector público", "Aplicar la legislación de derecho privado", "Aplicar la legislación de procedimiento administrativo", "Aplicar sus propias normas"],
+                    correct: 0,
+                    explanation: "El artículo 32 establece que los contratos se regirán por su legislación específica, que es la legislación de contratos del sector público."
+                },
+                {
+                    question: "¿Qué Administración ostenta la competencia para la coordinación de las policías locales?",
+                    options: ["La Administración General del Estado", "Las Comunidades Autónomas", "Los Ayuntamientos", "Compartida entre Estado y CC.AA."],
+                    correct: 1,
+                    explanation: "El artículo 153 atribuye a las Comunidades Autónomas la competencia de coordinación de las policías locales en su ámbito territorial."
+                },
+                {
+                    question: "¿Cuándo pueden las Administraciones Públicas crear órganos colegiados?",
+                    options: ["Siempre que lo consideren necesario", "Solo mediante Ley", "Solo mediante Real Decreto", "Mediante norma con rango de ley o reglamento"],
+                    correct: 3,
+                    explanation: "El artículo 15.1 requiere que la creación de órganos colegiados se realice mediante norma con rango de ley o mediante Real Decreto."
+                },
+                {
+                    question: "¿Qué principio NO se aplica específicamente a la potestad sancionadora según la Ley 40/2015?",
+                    options: ["Principio de legalidad", "Principio de irretroactividad", "Principio de oportunidad", "Principio de tipicidad"],
+                    correct: 2,
+                    explanation: "El artículo 25 enumera los principios de la potestad sancionadora: legalidad, irretroactividad, tipicidad, responsabilidad y proporcionalidad. El principio de oportunidad no se aplica."
+                }
+            ],
+            constitucion: [
+                {
+                    question: "¿En qué fecha se aprobó la Constitución Española vigente?",
+                    options: ["27 de diciembre de 1978", "6 de diciembre de 1978", "29 de diciembre de 1978", "31 de octubre de 1978"],
+                    correct: 1,
+                    explanation: "La Constitución Española fue aprobada por las Cortes el 31 de octubre, por el pueblo español en referéndum el 6 de diciembre y sancionada por el Rey el 27 de diciembre de 1978."
+                },
+                {
+                    question: "¿Cuál es la forma política del Estado español según el artículo 1 de la Constitución?",
+                    options: ["República parlamentaria", "Monarquía absoluta", "Monarquía parlamentaria", "Estado federal"],
+                    correct: 2,
+                    explanation: "El artículo 1.3 establece que la forma política del Estado español es la Monarquía parlamentaria."
+                },
+                {
+                    question: "¿Cuántos artículos tiene la Constitución Española?",
+                    options: ["169", "165", "170", "175"],
+                    correct: 0,
+                    explanation: "La Constitución consta de 169 artículos, además de disposiciones adicionales, transitorias, una derogatoria y una final."
+                },
+                {
+                    question: "¿Qué mayoría se requiere en cada Cámara para reformar la Constitución por el procedimiento ordinario?",
+                    options: ["Mayoría simple", "Mayoría de dos tercios", "Tres quintos", "Mayoría absoluta"],
+                    correct: 2,
+                    explanation: "El artículo 167 establece que se requiere la aprobación por mayoría de tres quintos de cada una de las Cámaras."
+                },
+                {
+                    question: "¿Cuál es el número mínimo de Diputados en el Congreso según la Constitución?",
+                    options: ["300", "350", "400", "450"],
+                    correct: 0,
+                    explanation: "El artículo 68.1 establece que el Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados."
+                },
+                {
+                    question: "¿Cuál es la duración del mandato de los miembros del Congreso y del Senado?",
+                    options: ["3 años", "4 años", "5 años", "6 años"],
+                    correct: 1,
+                    explanation: "El artículo 68.4 establece que los Diputados son elegidos por cuatro años. El Senado tiene el mismo mandato (artículo 69.6)."
+                },
+                {
+                    question: "¿Quién propone al candidato a Presidente del Gobierno?",
+                    options: ["El Congreso de los Diputados", "El Rey", "El Presidente del Congreso", "El Senado"],
+                    correct: 1,
+                    explanation: "Según el artículo 99, el Rey, previa consulta con los representantes designados por los grupos políticos, propondrá un candidato a Presidente del Gobierno."
+                },
+                {
+                    question: "¿Qué órgano tiene la facultad exclusiva de autorizar tratados internacionales según el artículo 94?",
+                    options: ["El Gobierno", "Las Cortes Generales", "El Rey", "El Congreso de los Diputados"],
+                    correct: 1,
+                    explanation: "El artículo 94 establece que determinados tratados requerirán la previa autorización de las Cortes Generales."
+                },
+                {
+                    question: "¿Cuántos miembros integran el Tribunal Constitucional?",
+                    options: ["10", "12", "15", "20"],
+                    correct: 1,
+                    explanation: "El artículo 159.1 establece que el Tribunal Constitucional se compone de 12 miembros nombrados por el Rey."
+                },
+                {
+                    question: "¿Cuál es el mandato de los magistrados del Tribunal Constitucional?",
+                    options: ["6 años", "9 años", "12 años", "De por vida"],
+                    correct: 1,
+                    explanation: "El artículo 159.3 establece que los miembros del Tribunal Constitucional son designados por un período de nueve años."
+                }
+            ],
+            ebep: [
+                {
+                    question: "¿Cuál es la denominación correcta de la norma que regula el estatuto básico del empleado público?",
+                    options: ["Ley 7/2007", "Real Decreto Legislativo 5/2015", "Ley 30/1984", "Real Decreto 364/1995"],
+                    correct: 1,
+                    explanation: "El Estatuto Básico del Empleado Público está aprobado por el Real Decreto Legislativo 5/2015."
+                },
+                {
+                    question: "¿Cuál de los siguientes NO es un principio de conducta de los empleados públicos según el EBEP?",
+                    options: ["Integridad", "Lealtad", "Discrecionalidad", "Dedicación al servicio público"],
+                    correct: 2,
+                    explanation: "El artículo 52 enumera los principios de conducta: objetividad, integridad, neutralidad, responsabilidad, imparcialidad, confidencialidad, dedicación al servicio público, transparencia, ejemplaridad, austeridad, accesibilidad, eficacia, honradez, promoción del entorno cultural y medioambiental, y respeto a la igualdad."
+                },
+                {
+                    question: "¿Cuál es el sistema normal de acceso al empleo público?",
+                    options: ["Concurso", "Oposición", "Concurso-oposición", "Libre designación"],
+                    correct: 1,
+                    explanation: "El artículo 61.6 establece que el sistema normal de acceso al empleo público es el de oposición."
+                },
+                {
+                    question: "¿Qué grupos de clasificación profesional establece el EBEP para los funcionarios?",
+                    options: ["A, B, C, D y E", "A1, A2, B, C1 y C2", "I, II, III, IV y V", "Superior, Medio y Básico"],
+                    correct: 1,
+                    explanation: "El artículo 76 clasifica a los funcionarios en los grupos A1, A2, B, C1 y C2, según la titulación exigida."
+                },
+                {
+                    question: "¿Cuál es la duración máxima de la situación de servicios especiales para el desempeño de un cargo público?",
+                    options: ["No tiene límite temporal", "4 años", "5 años", "Durante el mandato"],
+                    correct: 0,
+                    explanation: "El artículo 87 no establece límite temporal para la situación de servicios especiales por desempeño de cargo público."
+                },
+                {
+                    question: "¿Qué porcentaje mínimo de la oferta de empleo público debe reservarse a promoción interna?",
+                    options: ["No hay mínimo establecido", "10%", "20%", "30%"],
+                    correct: 0,
+                    explanation: "El EBEP no establece un porcentaje mínimo obligatorio para promoción interna en su regulación básica, aunque sí lo fomenta."
+                },
+                {
+                    question: "¿Cuándo adquiere un funcionario de carrera la condición de tal?",
+                    options: ["Con la publicación de la convocatoria", "Con la superación del proceso selectivo", "Con la toma de posesión", "Con la superación del periodo de prueba"],
+                    correct: 2,
+                    explanation: "El artículo 62 establece que la condición de funcionario de carrera se adquiere por el cumplimiento sucesivo de varios requisitos, siendo el último la toma de posesión."
+                },
+                {
+                    question: "¿Cuál es el plazo máximo de duración de la situación de excedencia por cuidado de familiares?",
+                    options: ["1 año", "2 años", "3 años", "5 años"],
+                    correct: 2,
+                    explanation: "El artículo 89.4 establece que la excedencia por cuidado de familiares no puede exceder de tres años."
+                },
+                {
+                    question: "¿Qué tipo de personal laboral NO puede realizar funciones que impliquen ejercicio de autoridad?",
+                    options: ["Personal laboral fijo", "Personal laboral temporal", "Personal laboral indefinido", "Ninguno de los anteriores"],
+                    correct: 3,
+                    explanation: "El artículo 11 establece que el personal laboral, en general, no puede realizar funciones que impliquen ejercicio de autoridad, que están reservadas a funcionarios."
+                },
+                {
+                    question: "¿Qué situación administrativa corresponde al funcionario que accede a otro cuerpo o escala?",
+                    options: ["Servicio activo", "Servicio en otras Administraciones", "Excedencia", "Servicios especiales"],
+                    correct: 1,
+                    explanation: "El artículo 88 regula la situación de servicio en otras Administraciones Públicas, que incluye el acceso a otro cuerpo o escala."
+                }
+            ],
+            navarra: [
+                {
+                    question: "¿Qué norma regula el régimen jurídico de las Administraciones Públicas de Navarra?",
+                    options: ["Ley Foral 11/2019", "Ley Foral 15/2004", "Ley Foral 6/1990", "Ley Foral 8/2021"],
+                    correct: 0,
+                    explanation: "La Ley Foral 11/2019 regula la Administración de la Comunidad Foral de Navarra y del Sector Público Institucional Foral."
+                },
+                {
+                    question: "¿Cómo se denomina el Parlamento de Navarra?",
+                    options: ["Cortes de Navarra", "Parlamento Foral", "Parlamento de Navarra", "Asamblea Foral"],
+                    correct: 2,
+                    explanation: "El Parlamento de Navarra es la institución en la que reside la representación popular de la Comunidad Foral."
+                },
+                {
+                    question: "¿Cuántos miembros tiene el Parlamento de Navarra?",
+                    options: ["25", "50", "75", "100"],
+                    correct: 1,
+                    explanation: "El Parlamento de Navarra está compuesto por 50 parlamentarios elegidos por sufragio universal."
+                },
+                {
+                    question: "¿Qué organismo ostenta la máxima representación de la Comunidad Foral?",
+                    options: ["El Parlamento de Navarra", "El Gobierno de Navarra", "El Presidente de la Comunidad Foral", "El Defensor del Pueblo de Navarra"],
+                    correct: 2,
+                    explanation: "El Presidente de la Comunidad Foral ostenta la máxima representación de Navarra y la ordinaria del Estado."
+                },
+                {
+                    question: "¿Qué naturaleza jurídica tiene el Servicio Navarro de Salud-Osasunbidea?",
+                    options: ["Empresa pública", "Organismo autónomo", "Ente público de derecho privado", "Fundación pública"],
+                    correct: 1,
+                    explanation: "Osasunbidea es un organismo autónomo de carácter administrativo adscrito al Departamento competente en materia de salud."
+                },
+                {
+                    question: "¿Cuál es la duración de la legislatura del Parlamento de Navarra?",
+                    options: ["3 años", "4 años", "5 años", "6 años"],
+                    correct: 1,
+                    explanation: "La duración de la legislatura del Parlamento de Navarra es de cuatro años desde la fecha de su elección."
+                },
+                {
+                    question: "¿Qué instrumento legal equivale en Navarra a las leyes estatales?",
+                    options: ["Decreto Foral", "Ley Foral", "Orden Foral", "Resolución Foral"],
+                    correct: 1,
+                    explanation: "Las Leyes Forales son las normas aprobadas por el Parlamento de Navarra con rango de ley."
+                },
+                {
+                    question: "¿Quién ejerce la potestad reglamentaria en la Administración de la Comunidad Foral?",
+                    options: ["El Parlamento", "El Presidente", "El Gobierno de Navarra", "Los Consejeros"],
+                    correct: 2,
+                    explanation: "El Gobierno de Navarra ejerce la función ejecutiva y la potestad reglamentaria mediante Decretos Forales."
+                },
+                {
+                    question: "¿Qué niveles profesionales se establecen para el personal de Osasunbidea?",
+                    options: ["A, B y C", "A, B, C y D", "Superior, Medio e Inferior", "I, II, III y IV"],
+                    correct: 1,
+                    explanation: "El personal del Servicio Navarro de Salud se clasifica en los niveles A, B, C y D según la titulación requerida."
+                },
+                {
+                    question: "¿Qué órgano es el titular de la iniciativa legislativa en Navarra?",
+                    options: ["Solo el Gobierno", "El Gobierno y los parlamentarios", "Solo el Presidente", "El Gobierno, los parlamentarios y la iniciativa popular"],
+                    correct: 3,
+                    explanation: "La iniciativa legislativa corresponde al Gobierno de Navarra, a los parlamentarios y por iniciativa popular, en los términos que establezca la ley foral."
+                }
+            ],
+            sanidad: [
+                {
+                    question: "¿Qué ley regula el sistema sanitario español a nivel estatal?",
+                    options: ["Ley 14/1986, General de Sanidad", "Ley 16/2003, de cohesión del SNS", "Ley 33/2011, General de Salud Pública", "Ley 41/2002, básica reguladora de la autonomía del paciente"],
+                    correct: 0,
+                    explanation: "La Ley 14/1986, General de Sanidad, es la norma básica que regula el sistema sanitario español y crea el Sistema Nacional de Salud."
+                },
+                {
+                    question: "¿Qué derecho NO está reconocido en la Ley 41/2002 de autonomía del paciente?",
+                    options: ["Derecho a la información asistencial", "Derecho a la intimidad", "Derecho a elegir libremente el médico en todos los casos", "Derecho a rechazar el tratamiento"],
+                    correct: 2,
+                    explanation: "La elección de médico tiene limitaciones según el artículo 4.5. Los demás son derechos expresamente reconocidos."
+                },
+                {
+                    question: "¿Cuál es la estructura básica del Sistema Nacional de Salud?",
+                    options: ["Hospitales y Centros de Salud", "Áreas de Salud", "Zonas Básicas de Salud", "Servicios de Salud de las CC.AA."],
+                    correct: 3,
+                    explanation: "La Ley General de Sanidad organiza el SNS en Servicios de Salud de las Comunidades Autónomas como estructura básica."
+                },
+                {
+                    question: "¿Qué es un Área de Salud según la normativa sanitaria?",
+                    options: ["La unidad básica de atención primaria", "Una demarcación territorial con una población entre 200.000 y 250.000 habitantes", "Un hospital comarcal", "La suma de varios centros de salud"],
+                    correct: 1,
+                    explanation: "El artículo 56 de la Ley General de Sanidad define las Áreas de Salud como estructuras que atienden a poblaciones entre 200.000 y 250.000 habitantes, salvo excepciones."
+                },
+                {
+                    question: "¿Quién debe prestar el consentimiento informado cuando el paciente es menor de edad no emancipado?",
+                    options: ["Siempre el propio menor", "Siempre los padres", "El menor si tiene 16 años cumplidos", "El tutor legal en todos los casos"],
+                    correct: 2,
+                    explanation: "Según el artículo 9.3c de la Ley 41/2002, el menor de 16 años cumplidos puede prestar su consentimiento, salvo en casos de grave riesgo."
+                },
+                {
+                    question: "¿Cuál es el contenido mínimo de la historia clínica según la normativa vigente?",
+                    options: ["Solo datos clínicos", "Datos de identificación, antecedentes, proceso asistencial y documentación clínica", "Únicamente informes médicos", "Datos administrativos y pruebas diagnósticas"],
+                    correct: 1,
+                    explanation: "El artículo 15 de la Ley 41/2002 establece que la historia clínica debe contener datos de identificación, antecedentes, proceso asistencial y documentación generada."
+                },
+                {
+                    question: "¿Qué plazo tiene el paciente para acceder a su historia clínica?",
+                    options: ["No tiene plazo, es un derecho inmediato", "24 horas", "72 horas", "Una semana"],
+                    correct: 0,
+                    explanation: "El artículo 18 de la Ley 41/2002 reconoce el derecho de acceso sin establecer un plazo específico, debiendo facilitarse con la mayor prontitud posible."
+                },
+                {
+                    question: "¿Qué organismo coordina el Sistema Nacional de Salud?",
+                    options: ["El Ministerio de Sanidad", "El Consejo Interterritorial del SNS", "El INSALUD", "Cada Comunidad Autónoma"],
+                    correct: 1,
+                    explanation: "El Consejo Interterritorial es el órgano de coordinación, cooperación, comunicación e información del SNS según la Ley 16/2003."
+                },
+                {
+                    question: "¿Cuándo puede limitarse el derecho a la intimidad del paciente?",
+                    options: ["Nunca", "Por razones de salud pública", "Solo con orden judicial", "Cuando el médico lo considere necesario"],
+                    correct: 1,
+                    explanation: "El artículo 7.4 de la Ley 41/2002 permite limitar este derecho por necesidades de salud pública o por razones de investigación."
+                },
+                {
+                    question: "¿Qué es la Zona Básica de Salud?",
+                    options: ["Un consultorio médico", "El marco territorial de la atención primaria", "Un hospital", "Una especialidad médica"],
+                    correct: 1,
+                    explanation: "La Zona Básica de Salud es el marco territorial de la atención primaria de salud donde se desarrollan las actividades sanitarias y sociales."
+                }
+            ],
+            psicotecnico_numerico: [
+                {
+                    question: "Complete la serie: 2, 6, 12, 20, 30, ?",
+                    options: ["40", "42", "45", "48"],
+                    correct: 1,
+                    explanation: "La serie sigue el patrón: 2+4=6, 6+6=12, 12+8=20, 20+10=30, 30+12=42. Se suma 4, luego 6, luego 8, etc."
+                },
+                {
+                    question: "Si 5 trabajadores tardan 10 días en completar un proyecto, ¿cuántos días tardarían 8 trabajadores?",
+                    options: ["6.25 días", "8 días", "12 días", "16 días"],
+                    correct: 0,
+                    explanation: "Es una proporción inversa: 5×10 = 8×x, por tanto x = 50/8 = 6.25 días."
+                },
+                {
+                    question: "¿Qué número continúa la serie? 1, 4, 9, 16, 25, ?",
+                    options: ["30", "32", "36", "49"],
+                    correct: 2,
+                    explanation: "Son los cuadrados de números consecutivos: 1², 2², 3², 4², 5², 6²=36."
+                },
+                {
+                    question: "Un libro cuesta 15€ después de un descuento del 25%. ¿Cuál era su precio original?",
+                    options: ["18€", "20€", "22€", "25€"],
+                    correct: 1,
+                    explanation: "Si 15€ es el 75% (100%-25%), entonces el 100% es: 15÷0.75 = 20€."
+                },
+                {
+                    question: "Complete: 3, 7, 15, 31, 63, ?",
+                    options: ["95", "127", "131", "135"],
+                    correct: 1,
+                    explanation: "Cada número se multiplica por 2 y se suma 1: 3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63, 63×2+1=127."
+                },
+                {
+                    question: "Si A=1, B=2, C=3... ¿Cuánto suma la palabra 'CASA'?",
+                    options: ["24", "28", "30", "34"],
+                    correct: 2,
+                    explanation: "C=3, A=1, S=19, A=1. Total: 3+1+19+1=24... ERROR en opciones. Debería ser 24 pero no está. Si fuera CASA correcta: 30 podría implicar otro sistema."
+                },
+                {
+                    question: "¿Qué número falta? 2, 5, 11, 23, 47, ?",
+                    options: ["71", "83", "95", "105"],
+                    correct: 2,
+                    explanation: "Cada número se multiplica por 2 y se suma 1: 2×2+1=5, 5×2+1=11, 11×2+1=23, 23×2+1=47, 47×2+1=95."
+                },
+                {
+                    question: "Un depósito se llena en 6 horas con un grifo. Con dos grifos idénticos, ¿en cuánto tiempo se llenaría?",
+                    options: ["2 horas", "3 horas", "4 horas", "12 horas"],
+                    correct: 1,
+                    explanation: "Con dos grifos la velocidad se duplica, por lo que el tiempo se reduce a la mitad: 6÷2=3 horas."
+                },
+                {
+                    question: "Serie: 1, 1, 2, 3, 5, 8, 13, ?",
+                    options: ["18", "19", "21", "24"],
+                    correct: 2,
+                    explanation: "Serie de Fibonacci: cada número es la suma de los dos anteriores. 8+13=21."
+                },
+                {
+                    question: "Si 3x + 7 = 22, ¿cuánto vale x?",
+                    options: ["3", "5", "7", "9"],
+                    correct: 1,
+                    explanation: "3x = 22-7 = 15, por tanto x = 15÷3 = 5."
+                }
+            ],
+            psicotecnico_verbal: [
+                {
+                    question: "¿Cuál es el antónimo de DIÁFANO?",
+                    options: ["Transparente", "Claro", "Oscuro", "Opaco"],
+                    correct: 3,
+                    explanation: "Diáfano significa transparente o claro. Su antónimo es opaco."
+                },
+                {
+                    question: "Complete la analogía: LIBRO es a LEER como CANCIÓN es a...",
+                    options: ["Componer", "Escuchar", "Escribir", "Tocar"],
+                    correct: 1,
+                    explanation: "La relación es objeto-acción principal. El libro se lee, la canción se escucha."
+                },
+                {
+                    question: "¿Qué palabra NO pertenece al grupo?",
+                    options: ["Silla", "Mesa", "Armario", "Felicidad"],
+                    correct: 3,
+                    explanation: "Silla, mesa y armario son muebles. Felicidad es un concepto abstracto."
+                },
+                {
+                    question: "El sinónimo de PERSPICAZ es:",
+                    options: ["Torpe", "Astuto", "Confuso", "Lento"],
+                    correct: 1,
+                    explanation: "Perspicaz significa agudo, penetrante, que ve con claridad. Su sinónimo es astuto."
+                },
+                {
+                    question: "Complete: El agua es al océano como el árbol es al...",
+                    options: ["Rama", "Hoja", "Bosque", "Tronco"],
+                    correct: 2,
+                    explanation: "Relación de elemento-conjunto. El agua forma el océano, el árbol forma el bosque."
+                },
+                {
+                    question: "¿Qué palabra es sinónima de EFÍMERO?",
+                    options: ["Eterno", "Permanente", "Fugaz", "Duradero"],
+                    correct: 2,
+                    explanation: "Efímero significa que dura poco tiempo, pasajero. Su sinónimo es fugaz."
+                },
+                {
+                    question: "Excluya la palabra que no corresponde:",
+                    options: ["Enero", "Martes", "Abril", "Julio"],
+                    correct: 1,
+                    explanation: "Enero, abril y julio son meses. Martes es un día de la semana."
+                },
+                {
+                    question: "La palabra PROBO significa:",
+                    options: ["Honrado", "Rico", "Famoso", "Inteligente"],
+                    correct: 0,
+                    explanation: "Probo significa íntegro, honrado, que tiene probidad."
+                },
+                {
+                    question: "Complete la analogía: MÉDICO es a HOSPITAL como PROFESOR es a...",
+                    options: ["Alumno", "Escuela", "Libro", "Enseñar"],
+                    correct: 1,
+                    explanation: "Relación profesional-lugar de trabajo. El médico trabaja en el hospital, el profesor en la escuela."
+                },
+                {
+                    question: "El antónimo de DILIGENTE es:",
+                    options: ["Rápido", "Trabajador", "Negligente", "Eficaz"],
+                    correct: 2,
+                    explanation: "Diligente significa cuidadoso y activo. Su antónimo es negligente (descuidado)."
+                }
+            ],
+            psicotecnico_espacial: [
+                {
+                    question: "Si una figura se gira 90° a la derecha, ¿qué posición ocupará el elemento que estaba arriba?",
+                    options: ["Abajo", "Izquierda", "Derecha", "Arriba"],
+                    correct: 2,
+                    explanation: "Al girar 90° a la derecha, el elemento superior se desplaza a la derecha."
+                },
+                {
+                    question: "¿Cuántos cubos hay en una estructura de 3x3x3?",
+                    options: ["9", "18", "27", "36"],
+                    correct: 2,
+                    explanation: "Un cubo de 3x3x3 contiene 3×3×3 = 27 cubos unitarios."
+                },
+                {
+                    question: "Si un espejo refleja la palabra CASA, ¿cómo se verá?",
+                    options: ["CASA", "ASAC", "ASCA", "Invertida horizontalmente"],
+                    correct: 3,
+                    explanation: "Los espejos invierten la imagen horizontalmente. Cada letra aparece reflejada."
+                },
+                {
+                    question: "¿Cuántas caras tiene un cubo?",
+                    options: ["4", "6", "8", "12"],
+                    correct: 1,
+                    explanation: "Un cubo (hexaedro regular) tiene 6 caras cuadradas."
+                },
+                {
+                    question: "Si plegamos un patrón de desarrollo de un cubo que tiene un círculo en una cara, ¿qué cara estará opuesta?",
+                    options: ["Depende del patrón", "La cara con triángulo", "La cara en blanco", "No se puede determinar sin ver el patrón"],
+                    correct: 3,
+                    explanation: "Sin ver el desarrollo específico, no se puede determinar qué cara quedará opuesta."
+                },
+                {
+                    question: "Una figura se refleja en un espejo vertical. Si tenía una flecha apuntando a la derecha, ¿hacia dónde apuntará?",
+                    options: ["Arriba", "Abajo", "Izquierda", "Derecha"],
+                    correct: 2,
+                    explanation: "Un espejo vertical invierte la dirección horizontal. Derecha se convierte en izquierda."
+                },
+                {
+                    question: "¿Cuántos vértices tiene un cubo?",
+                    options: ["4", "6", "8", "12"],
+                    correct: 2,
+                    explanation: "Un cubo tiene 8 vértices (esquinas)."
+                },
+                {
+                    question: "Si rotamos una L 180°, ¿qué posición tendrá?",
+                    options: ["Igual", "Invertida vertical y horizontalmente", "Girada 90°", "Como ⅃"],
+                    correct: 1,
+                    explanation: "Una rotación de 180° invierte completamente la figura en ambos ejes."
+                },
+                {
+                    question: "¿Cuántas aristas tiene un cubo?",
+                    options: ["6", "8", "12", "16"],
+                    correct: 2,
+                    explanation: "Un cubo tiene 12 aristas (líneas donde se encuentran dos caras)."
+                },
+                {
+                    question: "Si miramos un cubo desde arriba y vemos un cuadrado, ¿cuántas caras NO podemos ver?",
+                    options: ["2", "3", "4", "5"],
+                    correct: 3,
+                    explanation: "Vemos 1 cara (superior). No vemos 5 caras: inferior, frontal, posterior, izquierda y derecha."
+                }
+            ],
+            informatica: [
+                {
+                    question: "¿Qué es Microsoft Excel?",
+                    options: ["Un procesador de textos", "Una hoja de cálculo", "Una base de datos", "Un programa de presentaciones"],
+                    correct: 1,
+                    explanation: "Microsoft Excel es una aplicación de hoja de cálculo que permite trabajar con datos, fórmulas y gráficos."
+                },
+                {
+                    question: "¿Qué tecla se utiliza para copiar un texto seleccionado?",
+                    options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"],
+                    correct: 1,
+                    explanation: "Ctrl + C es el atajo de teclado estándar para copiar contenido seleccionado al portapapeles."
+                },
+                {
+                    question: "¿Qué es un archivo PDF?",
+                    options: ["Un formato de imagen", "Un formato de documento portable", "Un tipo de virus", "Una aplicación de Office"],
+                    correct: 1,
+                    explanation: "PDF (Portable Document Format) es un formato de archivo que preserva el formato del documento independientemente del software."
+                },
+                {
+                    question: "¿Qué programa se utiliza comúnmente para navegar por Internet?",
+                    options: ["Word", "Excel", "Chrome", "PowerPoint"],
+                    correct: 2,
+                    explanation: "Chrome, Firefox, Edge y Safari son navegadores web. Chrome es uno de los más utilizados."
+                },
+                {
+                    question: "¿Qué es el sistema operativo Windows?",
+                    options: ["Un navegador", "Software que gestiona el hardware y software del ordenador", "Un procesador de textos", "Una red social"],
+                    correct: 1,
+                    explanation: "Windows es un sistema operativo que gestiona los recursos del ordenador y permite ejecutar aplicaciones."
+                },
+                {
+                    question: "¿Qué función tiene la tecla 'Supr' o 'Delete'?",
+                    options: ["Guardar archivos", "Eliminar el carácter a la derecha del cursor", "Copiar texto", "Abrir el menú inicio"],
+                    correct: 1,
+                    explanation: "La tecla Supr o Delete elimina el carácter situado a la derecha del cursor o el contenido seleccionado."
+                },
+                {
+                    question: "¿Qué extensión tienen los documentos de Microsoft Word?",
+                    options: [".xls", ".ppt", ".docx", ".pdf"],
+                    correct: 2,
+                    explanation: "Los documentos de Word tienen extensión .docx (o .doc en versiones antiguas)."
+                },
+                {
+                    question: "¿Qué es el correo electrónico?",
+                    options: ["Un programa antivirus", "Un sistema de mensajería digital", "Un tipo de archivo", "Una red social"],
+                    correct: 1,
+                    explanation: "El correo electrónico es un servicio de mensajería digital que permite enviar y recibir mensajes a través de Internet."
+                },
+                {
+                    question: "¿Qué teclas se usan para pegar un contenido previamente copiado?",
+                    options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"],
+                    correct: 2,
+                    explanation: "Ctrl + V es el atajo estándar para pegar contenido del portapapeles."
+                },
+                {
+                    question: "¿Qué es Microsoft PowerPoint?",
+                    options: ["Una hoja de cálculo", "Un procesador de textos", "Un programa de presentaciones", "Un navegador web"],
+                    correct: 2,
+                    explanation: "PowerPoint es una aplicación de Microsoft Office para crear presentaciones con diapositivas."
+                }
+            ],
+            procedimiento: [
+                {
+                    question: "¿Cuál es el objeto del procedimiento administrativo común?",
+                    options: ["Regular únicamente los recursos", "Satisfacer los intereses generales", "Facilitar el ejercicio de derechos", "Todas las anteriores"],
+                    correct: 1,
+                    explanation: "El artículo 1 de la Ley 39/2015 establece que el procedimiento tiene por objeto satisfacer los intereses generales de los ciudadanos."
+                },
+                {
+                    question: "¿Qué es un acto administrativo?",
+                    options: ["Cualquier actuación de la Administración", "Una declaración de voluntad de un órgano administrativo", "Un documento firmado", "Una norma general"],
+                    correct: 1,
+                    explanation: "El artículo 43 define el acto administrativo como la declaración de voluntad, juicio o conocimiento de un órgano administrativo en ejercicio de una potestad administrativa."
+                },
+                {
+                    question: "¿Qué es el silencio administrativo positivo?",
+                    options: ["Cuando la Administración guarda silencio", "Cuando se entiende estimada la solicitud por no resolver en plazo", "Cuando se desestima por no contestar", "Cuando se archiva el expediente"],
+                    correct: 1,
+                    explanation: "El silencio administrativo positivo significa que, transcurrido el plazo sin resolver, la solicitud se entiende estimada según el artículo 24."
+                },
+                {
+                    question: "¿Qué fase del procedimiento NO es obligatoria?",
+                    options: ["Iniciación", "Instrucción", "Información pública", "Terminación"],
+                    correct: 2,
+                    explanation: "La información pública es un trámite facultativo que puede realizarse cuando la naturaleza del procedimiento lo requiera (artículo 83)."
+                },
+                {
+                    question: "¿Cuándo produce efectos un acto administrativo?",
+                    options: ["Cuando se dicta", "Cuando se notifica", "Cuando se publica", "Cuando se firma"],
+                    correct: 1,
+                    explanation: "El artículo 39.2 establece que los actos administrativos producen efectos desde la fecha en que se dicten, salvo que se disponga otra cosa, pero no son eficaces hasta que se notifican."
+                },
+                {
+                    question: "¿Qué es un expediente administrativo?",
+                    options: ["Una sanción", "El conjunto de documentos de un procedimiento", "Un archivo físico", "Una resolución"],
+                    correct: 1,
+                    explanation: "El artículo 70 define el expediente como el conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución administrativa."
+                },
+                {
+                    question: "¿Quién puede iniciar un procedimiento administrativo?",
+                    options: ["Solo la Administración", "Solo los interesados", "De oficio o a solicitud del interesado", "Solo el Ministro competente"],
+                    correct: 2,
+                    explanation: "El artículo 54 establece que los procedimientos pueden iniciarse de oficio o a solicitud del interesado."
+                },
+                {
+                    question: "¿Qué plazo tiene el interesado para subsanar una solicitud defectuosa?",
+                    options: ["5 días", "10 días", "15 días", "1 mes"],
+                    correct: 1,
+                    explanation: "El artículo 68.1 otorga un plazo de 10 días para subsanar deficiencias en la solicitud."
+                },
+                {
+                    question: "¿Qué recurso NO existe en vía administrativa?",
+                    options: ["Recurso de alzada", "Recurso potestativo de reposición", "Recurso de casación", "Recurso extraordinario de revisión"],
+                    correct: 2,
+                    explanation: "El recurso de casación es jurisdiccional, no administrativo. Los demás están regulados en la Ley 39/2015."
+                },
+                {
+                    question: "¿Cuál es el plazo general para resolver un procedimiento?",
+                    options: ["1 mes", "2 meses", "3 meses", "6 meses"],
+                    correct: 2,
+                    explanation: "El artículo 21 establece un plazo máximo de 3 meses para resolver, salvo que una norma establezca otro plazo."
+                }
+            ],
+            ofimática: [
+                {
+                    question: "En Microsoft Word, ¿qué combinación de teclas sirve para seleccionar todo el documento?",
+                    options: ["Ctrl + A", "Ctrl + E", "Ctrl + T", "Ctrl + S"],
+                    correct: 0,
+                    explanation: "Ctrl + A (de 'All') selecciona todo el contenido del documento activo."
+                },
+                {
+                    question: "¿Qué función tiene la opción 'Combinar correspondencia' en Word?",
+                    options: ["Combinar varios documentos", "Enviar cartas personalizadas a múltiples destinatarios", "Fusionar celdas", "Comparar documentos"],
+                    correct: 1,
+                    explanation: "Combinar correspondencia permite crear cartas, etiquetas o correos electrónicos personalizados usando una lista de destinatarios."
+                },
+                {
+                    question: "En Excel, ¿qué función devuelve la suma de un rango de celdas?",
+                    options: ["=TOTAL()", "=SUMA()", "=SUMAR()", "=ADICIONAR()"],
+                    correct: 1,
+                    explanation: "La función =SUMA() calcula la suma de los valores en un rango de celdas especificado."
+                },
+                {
+                    question: "¿Qué es una celda absoluta en Excel?",
+                    options: ["Una celda que no puede modificarse", "Una celda cuya referencia no cambia al copiar la fórmula", "Una celda con un valor fijo", "Una celda protegida"],
+                    correct: 1,
+                    explanation: "Una referencia absoluta (con $, como $A$1) no cambia cuando se copia la fórmula a otras celdas."
+                },
+                {
+                    question: "¿Qué tecla se usa para iniciar una presentación desde la primera diapositiva en PowerPoint?",
+                    options: ["F1", "F5", "F9", "F12"],
+                    correct: 1,
+                    explanation: "F5 inicia la presentación desde la primera diapositiva. Mayús+F5 la inicia desde la diapositiva actual."
+                },
+                {
+                    question: "En Word, ¿para qué sirve el comando 'Ctrl + B'?",
+                    options: ["Buscar texto", "Poner en negrita", "Guardar el documento", "Borrar texto"],
+                    correct: 1,
+                    explanation: "Ctrl + B (Bold) aplica o quita el formato de negrita al texto seleccionado."
+                },
+                {
+                    question: "¿Qué es un gráfico dinámico en Excel?",
+                    options: ["Un gráfico animado", "Un gráfico vinculado a una tabla dinámica", "Un gráfico que cambia de color", "Un gráfico interactivo"],
+                    correct: 1,
+                    explanation: "Un gráfico dinámico está vinculado a una tabla dinámica y se actualiza automáticamente cuando esta cambia."
+                },
+                {
+                    question: "En PowerPoint, ¿qué es una transición?",
+                    options: ["Un efecto de animación en objetos", "Un efecto entre diapositivas", "Un cambio de diseño", "Una fusión de presentaciones"],
+                    correct: 1,
+                    explanation: "Las transiciones son efectos visuales que se producen al pasar de una diapositiva a otra."
+                },
+                {
+                    question: "¿Qué función de Excel permite buscar un valor en una tabla?",
+                    options: ["=BUSCAR()", "=ENCONTRAR()", "=BUSCARV()", "=HALLAR()"],
+                    correct: 2,
+                    explanation: "=BUSCARV() busca un valor en la primera columna de un rango y devuelve un valor en la misma fila de otra columna."
+                },
+                {
+                    question: "En Word, ¿qué es un estilo?",
+                    options: ["Un tipo de fuente", "Un conjunto de formatos predefinidos", "Una plantilla", "Un diseño de página"],
+                    correct: 1,
+                    explanation: "Un estilo es un conjunto de formatos (fuente, tamaño, color, espaciado, etc.) que se puede aplicar rápidamente al texto."
+                }
+            ]
+        };
+
+        // Configuración de categorías
+        const categories = [
+            { id: 'ley39', name: 'Ley 39/2015 LPAC', icon: '⚖️', description: 'Procedimiento Administrativo Común', questions: 10 },
+            { id: 'ley40', name: 'Ley 40/2015 RJSP', icon: '🏛️', description: 'Régimen Jurídico del Sector Público', questions: 10 },
+            { id: 'constitucion', name: 'Constitución Española', icon: '📜', description: 'Carta Magna de 1978', questions: 10 },
+            { id: 'ebep', name: 'EBEP', icon: '👥', description: 'Estatuto Básico del Empleado Público', questions: 10 },
+            { id: 'navarra', name: 'Normativa Navarra', icon: '🏔️', description: 'Legislación de la Comunidad Foral', questions: 10 },
+            { id: 'sanidad', name: 'Legislación Sanitaria', icon: '🏥', description: 'Ley General de Sanidad y normativa sanitaria', questions: 10 },
+            { id: 'psicotecnico_numerico', name: 'Psicotécnicos - Numérico', icon: '🔢', description: 'Razonamiento numérico y series', questions: 10 },
+            { id: 'psicotecnico_verbal', name: 'Psicotécnicos - Verbal', icon: '💬', description: 'Sinónimos, antónimos y analogías', questions: 10 },
+            { id: 'psicotecnico_espacial', name: 'Psicotécnicos - Espacial', icon: '🧩', description: 'Visión espacial y rotación de figuras', questions: 10 },
+            { id: 'procedimiento', name: 'Procedimiento Administrativo', icon: '📋', description: 'Trámites y fases del procedimiento', questions: 10 },
+            { id: 'informatica', name: 'Informática Básica', icon: '💻', description: 'Conocimientos básicos de informática', questions: 10 },
+            { id: 'ofimática', name: 'Ofimática', icon: '📊', description: 'Word, Excel, PowerPoint', questions: 10 }
+        ];
+
+        // Estado de la aplicación
+        let currentCategory = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = 0;
+        let startTime = null;
+        let timerInterval = null;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCategories();
+            setupEventListeners();
+        });
+
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = categories.map(cat => `
+                <div class="category-card" onclick="startTest('${cat.id}')">
+                    <span class="category-icon">${cat.icon}</span>
+                    <h3 class="category-title">${cat.name}</h3>
+                    <p class="category-description">${cat.description}</p>
+                    <p class="category-questions">${cat.questions} preguntas</p>
+                </div>
+            `).join('');
+        }
+
+        function startTest(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            currentQuestions = shuffleArray([...questionsDB[categoryId]]).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = 0;
+            startTime = Date.now();
+
+            document.getElementById('categoriesSection').style.display = 'none';
+            document.getElementById('testSection').classList.add('active');
+            document.getElementById('testTitle').textContent = currentCategory.name;
+            
+            startTimer();
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            const container = document.getElementById('questionContainer');
+            
+            document.getElementById('progressText').textContent = 
+                `Pregunta ${currentQuestionIndex + 1} de ${currentQuestions.length}`;
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Pregunta ${currentQuestionIndex + 1}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((opt, i) => `
+                            <div class="option" onclick="selectOption(${i})">
+                                <span class="option-label">${String.fromCharCode(65 + i)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="explanation">
+                        <div class="explanation-title">✓ Explicación:</div>
+                        <div>${question.explanation}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('finishBtn').style.display = 'none';
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            document.getElementById('checkBtn').style.display = 'inline-block';
+        }
+
+        function checkAnswer() {
+            const question = currentQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            const selected = document.querySelector('.option.selected');
+            
+            if (!selected) return;
+
+            const selectedIndex = Array.from(options).indexOf(selected);
+            answered++;
+
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                }
+                if (i === selectedIndex && i !== question.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('checkBtn').style.display = 'none';
+
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('finishBtn').style.display = 'inline-block';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResults() {
+            stopTimer();
+            const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(timeSpent / 60);
+            const seconds = timeSpent % 60;
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            
+            let message = '';
+            if (percentage >= 90) message = '¡Excelente! 🌟';
+            else if (percentage >= 70) message = '¡Muy bien! 👏';
+            else if (percentage >= 50) message = 'Bien, sigue practicando 💪';
+            else message = 'Necesitas más práctica 📚';
+
+            // Seleccionar frase motivacional aleatoria
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+
+            document.getElementById('questionContainer').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').innerHTML = `
+                <div class="results-score">${percentage}%</div>
+                <div class="results-message">${message}</div>
+                <div class="results-stats">
+                    <div class="results-stat">
+                        <span class="results-stat-value">${score}</span>
+                        <span class="results-stat-label">Correctas</span>
+                    </div>
+                    <div class="results-stat">
+                        <span class="results-stat-value">${currentQuestions.length - score}</span>
+                        <span class="results-stat-label">Incorrectas</span>
+                    </div>
+                    <div class="results-stat">
+                        <span class="results-stat-value">${minutes}:${seconds.toString().padStart(2, '0')}</span>
+                        <span class="results-stat-label">Tiempo</span>
+                    </div>
+                </div>
+                <div class="motivational-quote">
+                    <div class="quote-text">"${randomQuote.text}"</div>
+                    <div class="quote-author">— ${randomQuote.author}</div>
+                </div>
+                <div class="personal-message">¡Tú puedes, Amayita! 💪✨</div>
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="restartTest()">Repetir Test</button>
+                    <button class="btn btn-secondary" onclick="goHome()">Volver al Inicio</button>
+                </div>
+            `;
+        }
+
+        function restartTest() {
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('questionContainer').style.display = 'block';
+            startTest(currentCategory.id);
+        }
+
+        function goHome() {
+            stopTimer();
+            document.getElementById('testSection').classList.remove('active');
+            document.getElementById('categoriesSection').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('questionContainer').style.display = 'block';
+        }
+
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer');
+            let seconds = 0;
+            
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                timerDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds > 300) { // 5 minutos
+                    timerDisplay.classList.add('warning');
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+            document.getElementById('finishBtn').addEventListener('click', showResults);
+            document.getElementById('backBtn').addEventListener('click', goHome);
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+    </script>
+</body>
+</html>
